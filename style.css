@@ -577,17 +577,6 @@ a {
   line-height: 1.7;
 }
 
-.top-events-intro small {
-  color: #77819a;
-  font-size: 10px;
-  line-height: 1.65;
-}
-
-.top-events-intro small a {
-  color: var(--royal);
-  font-weight: 700;
-}
-
 .top-events-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -621,45 +610,120 @@ a {
   box-shadow: 0 22px 48px rgba(16, 27, 58, .14);
 }
 
-.top-event-image {
+.top-event-visual,
+.experience-card-visual {
   position: relative;
+  isolation: isolate;
+  display: grid;
   width: 100%;
-  aspect-ratio: 1.55;
   overflow: hidden;
-  background: var(--royal);
+  place-items: center;
+  color: var(--white);
+  background:
+    radial-gradient(circle at 18% 18%, var(--event-art-glow), transparent 36%),
+    radial-gradient(circle at 82% 82%, rgba(53, 213, 208, .16), transparent 39%),
+    linear-gradient(135deg, var(--event-art-start), var(--event-art-end));
 }
 
-.top-event-image::after {
+.top-event-visual {
+  aspect-ratio: 1.55;
+}
+
+.experience-card-visual {
+  aspect-ratio: 1.28;
+}
+
+.event-art--classical {
+  --event-art-start: #263c78;
+  --event-art-end: #101b3a;
+  --event-art-glow: rgba(255, 201, 40, .38);
+  --event-art-accent: #ffc928;
+}
+
+.event-art--heritage {
+  --event-art-start: #263c78;
+  --event-art-end: #77402e;
+  --event-art-glow: rgba(242, 140, 40, .44);
+  --event-art-accent: #ffd27f;
+}
+
+.event-art--festival {
+  --event-art-start: #a63349;
+  --event-art-end: #4a2d70;
+  --event-art-glow: rgba(255, 201, 40, .42);
+  --event-art-accent: #ffc928;
+}
+
+.event-art--history {
+  --event-art-start: #1b3853;
+  --event-art-end: #263c78;
+  --event-art-glow: rgba(53, 213, 208, .34);
+  --event-art-accent: #35d5d0;
+}
+
+.event-art--village {
+  --event-art-start: #984b2c;
+  --event-art-end: #263c78;
+  --event-art-glow: rgba(255, 201, 40, .4);
+  --event-art-accent: #ffc928;
+}
+
+.event-art-orbit {
   position: absolute;
-  inset: 30% 0 0;
-  background: linear-gradient(180deg, transparent, rgba(10, 18, 38, .72));
-  content: "";
-  pointer-events: none;
+  z-index: 0;
+  width: 58%;
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, .36);
+  border-radius: 50%;
+  box-shadow: 0 0 0 20px rgba(255, 255, 255, .055), 0 0 0 48px rgba(255, 255, 255, .035);
+  transform: rotate(-15deg);
+  transition: transform .6s ease;
 }
 
-.top-event-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.event-art-orbit::after {
+  position: absolute;
+  inset: -12%;
+  border: 1px dashed rgba(255, 255, 255, .28);
+  border-radius: 50%;
+  content: "";
+}
+
+.event-art-glyph {
+  position: relative;
+  z-index: 1;
+  color: var(--event-art-accent);
+  font-family: Georgia, "Segoe UI Symbol", serif;
+  font-size: clamp(72px, 10vw, 112px);
+  line-height: 1;
+  text-shadow: 0 10px 28px rgba(8, 15, 35, .3);
   transition: transform .55s ease;
 }
 
-.top-event-card:nth-child(1) .top-event-image img {
-  object-position: center 38%;
+.event-art-label {
+  position: absolute;
+  z-index: 1;
+  right: 12px;
+  bottom: 18px;
+  left: 12px;
+  color: rgba(255, 255, 255, .78);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-align: center;
 }
 
-.top-event-card:nth-child(3) .top-event-image img {
-  object-position: center 65%;
+.top-event-card:hover .event-art-glyph,
+.experience-card:hover .event-art-glyph,
+.top-event-card:focus-within .event-art-glyph,
+.experience-card:focus-within .event-art-glyph {
+  transform: scale(1.12) rotate(-5deg);
 }
 
-.top-event-card:nth-child(5) .top-event-image img {
-  object-position: center 36%;
-}
-
-.top-event-card:hover .top-event-image img,
-.top-event-card:focus-within .top-event-image img {
-  transform: scale(1.045);
+.top-event-card:hover .event-art-orbit,
+.experience-card:hover .event-art-orbit,
+.top-event-card:focus-within .event-art-orbit,
+.experience-card:focus-within .event-art-orbit {
+  transform: rotate(12deg) scale(1.04);
 }
 
 .top-event-category {
@@ -675,24 +739,6 @@ a {
   font-size: 8px;
   font-weight: 800;
   letter-spacing: .11em;
-}
-
-.top-event-credit {
-  position: absolute;
-  z-index: 2;
-  right: 12px;
-  bottom: 11px;
-  left: 14px;
-  color: #fff;
-  font-size: 9px;
-  line-height: 1.4;
-  text-shadow: 0 1px 5px rgba(0, 0, 0, .65);
-}
-
-.top-event-credit a {
-  color: inherit;
-  text-decoration-color: rgba(255, 255, 255, .65);
-  text-underline-offset: 2px;
 }
 
 .top-event-copy {
@@ -869,12 +915,6 @@ a {
   line-height: 1.75;
 }
 
-.attractions-intro small {
-  color: #78839a;
-  font-size: 10px;
-  line-height: 1.6;
-}
-
 .experiences-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
@@ -917,47 +957,6 @@ a {
 .experience-card-link:focus-visible {
   outline: 3px solid var(--saffron);
   outline-offset: -3px;
-}
-
-.experience-card-image {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1.28;
-  overflow: hidden;
-  background: var(--royal);
-}
-
-.experience-card-image::after {
-  position: absolute;
-  inset: 30% 0 0;
-  background: linear-gradient(180deg, transparent, rgba(10, 18, 38, .68));
-  content: "";
-  pointer-events: none;
-}
-
-.experience-card-image img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform .55s ease;
-}
-
-.experience-card:nth-child(1) .experience-card-image img {
-  object-position: center 38%;
-}
-
-.experience-card:nth-child(3) .experience-card-image img {
-  object-position: center 65%;
-}
-
-.experience-card:nth-child(5) .experience-card-image img {
-  object-position: center 36%;
-}
-
-.experience-card:hover .experience-card-image img,
-.experience-card:focus-within .experience-card-image img {
-  transform: scale(1.045);
 }
 
 .experience-card-number,
@@ -1755,7 +1754,7 @@ a {
     gap: 16px;
   }
 
-  .top-event-image {
+  .top-event-visual {
     aspect-ratio: 1.65;
   }
 
@@ -1815,7 +1814,7 @@ a {
     grid-column: auto;
   }
 
-  .experience-card-image {
+  .experience-card-visual {
     aspect-ratio: 1.55;
   }
 
