@@ -1,18 +1,69 @@
 
-// Mobile navigation
 const menuButton = document.querySelector(".menu-toggle");
-const navigation = document.querySelector("nav");
+const navigation = document.querySelector("#primary-nav");
+const navigationOverlay = document.querySelector(".nav-overlay");
+
+function setNavigationOpen(isOpen) {
+  navigation.classList.toggle("active", isOpen);
+  navigationOverlay.hidden = !isOpen;
+  menuButton.setAttribute("aria-expanded", String(isOpen));
+  menuButton.setAttribute("aria-label", isOpen ? "Close navigation" : "Open navigation");
+  document.body.classList.toggle("menu-open", isOpen);
+}
 
 menuButton.addEventListener("click", () => {
-  navigation.classList.toggle("active");
+  setNavigationOpen(menuButton.getAttribute("aria-expanded") !== "true");
 });
 
-// Close mobile menu after clicking a link
-document.querySelectorAll("nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    navigation.classList.remove("active");
-  });
+navigationOverlay.addEventListener("click", () => setNavigationOpen(false));
+
+navigation.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => setNavigationOpen(false));
 });
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+    setNavigationOpen(false);
+    menuButton.focus();
+  }
+});
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 980 && menuButton.getAttribute("aria-expanded") === "true") {
+    setNavigationOpen(false);
+  }
+});
+
+const primaryLinks = navigation.querySelectorAll('a[href^="#"]');
+const observedSections = Array.from(primaryLinks)
+  .map(link => document.querySelector(link.getAttribute("href")))
+  .filter((section, index, sections) => section && sections.indexOf(section) === index);
+
+if ("IntersectionObserver" in window) {
+  const sectionObserver = new IntersectionObserver(entries => {
+    const activeEntry = entries
+      .filter(entry => entry.isIntersecting)
+      .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0];
+
+    if (!activeEntry) return;
+
+    primaryLinks.forEach(link => {
+      if (
+        link.getAttribute("href") === `#${activeEntry.target.id}` &&
+        !link.hasAttribute("data-nav-alias")
+      ) {
+        link.setAttribute("aria-current", "location");
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+  }, {
+    rootMargin: "-25% 0px -60% 0px",
+    threshold: [0, 0.2, 0.5]
+  });
+
+  observedSections.forEach(section => sectionObserver.observe(section));
+}
 
 // Carnival countdown: 29 December 2026
 const eventDate = new Date("December 29, 2026 00:00:00").getTime();
@@ -59,17 +110,32 @@ updateCountdown();
 setInterval(updateCountdown, 1000);
 
 // Reveal animation while scrolling
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add("visible");
-      observer.unobserve(entry.target);
-    }
-  });
-}, {
-  threshold: 0.12
-});
+const revealElements = document.querySelectorAll(".reveal");
 
-document.querySelectorAll(".reveal").forEach(element => {
-  observer.observe(element);
-});
+if ("IntersectionObserver" in window) {
+  const revealObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("visible");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {
+    threshold: 0.12
+  });
+
+  revealElements.forEach(element => revealObserver.observe(element));
+} else {
+  revealElements.forEach(element => element.classList.add("visible"));
+}
+
+const newsletterForm = document.querySelector(".newsletter-form");
+const newsletterStatus = document.querySelector(".newsletter-status");
+
+if (newsletterForm && newsletterStatus) {
+  newsletterForm.addEventListener("submit", event => {
+    event.preventDefault();
+    newsletterStatus.textContent =
+      "Your email is valid, but newsletter signup is not connected yet.";
+  });
+}
