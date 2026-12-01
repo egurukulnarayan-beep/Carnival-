@@ -36,22 +36,24 @@ window.addEventListener("resize", () => {
 const welcomeDate = document.querySelector("#welcome-date");
 const welcomeDatePreview = document.querySelector("#welcome-date-preview");
 
-welcomeDate.addEventListener("change", () => {
-  if (!welcomeDate.value) {
-    welcomeDatePreview.textContent = "";
-    return;
-  }
+if (welcomeDate && welcomeDatePreview) {
+  welcomeDate.addEventListener("change", () => {
+    if (!welcomeDate.value) {
+      welcomeDatePreview.textContent = "";
+      return;
+    }
 
-  const [year, month, day] = welcomeDate.value.split("-").map(Number);
-  const selectedDate = new Date(Date.UTC(year, month - 1, day));
-  welcomeDatePreview.textContent =
-    `Local preview: ${new Intl.DateTimeFormat(undefined, {
-      year: "numeric",
-      month: "long",
-      day: "numeric",
-      timeZone: "UTC"
-    }).format(selectedDate)}. This does not change the official date.`;
-});
+    const [year, month, day] = welcomeDate.value.split("-").map(Number);
+    const selectedDate = new Date(Date.UTC(year, month - 1, day));
+    welcomeDatePreview.textContent =
+      `Local preview: ${new Intl.DateTimeFormat(undefined, {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        timeZone: "UTC"
+      }).format(selectedDate)}. This does not change the official date.`;
+  });
+}
 
 const experienceDialog = document.querySelector("#experience-detail-dialog");
 const experienceButtons = document.querySelectorAll(".explore-experience-card .experience-card-cta");
