@@ -302,17 +302,18 @@
 .explore-page .experiences-grid {
   display: grid;
   max-width: 1280px;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(15px, 2vw, 24px);
   margin: 0 auto;
 }
 
 .explore-page .experience-card {
-  grid-column: span 2;
+  grid-column: auto;
 }
 
 .explore-page .experience-card:last-child {
-  grid-column: 3 / span 2;
+  width: auto;
+  grid-column: 2;
 }
 
 .explore-page .experience-card-visual {
@@ -480,8 +481,12 @@
   }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1023.98px) {
   .explore-page .experiences-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .explore-page .footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -496,7 +501,7 @@
   }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 767.98px) {
   .explore-hero-inner {
     grid-template-columns: minmax(0, 1fr);
     gap: 30px;
@@ -522,7 +527,12 @@
   }
 }
 
-@media (max-width: 600px) {
+@media (max-width: 767.98px) {
+  .explore-hero-copy,
+  .explore-hero-photo {
+    animation: none;
+  }
+
   .explore-hero {
     padding: 45px 19px 22px;
   }
@@ -634,6 +644,17 @@
 
   .explore-page .footer-main {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (hover: none) {
+  .explore-page .experience-card-cta:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .explore-page .experience-card-cta:active {
+    transform: scale(.97);
   }
 }
 

@@ -129,38 +129,6 @@ if ("IntersectionObserver" in window) {
   revealElements.forEach(element => element.classList.add("visible"));
 }
 
-const galleryDialog = document.querySelector("#gallery-lightbox");
-const galleryTriggers = document.querySelectorAll(
-  ".gallery-trigger, .gallery-view-button"
-);
-const galleryCloseButton = document.querySelector(".gallery-lightbox-close");
-let galleryOpener = null;
-
-if (galleryDialog && galleryCloseButton && galleryTriggers.length > 0) {
-  galleryTriggers.forEach(trigger => {
-    trigger.addEventListener("click", () => {
-      galleryOpener = trigger;
-      galleryDialog.showModal();
-    });
-  });
-
-  galleryCloseButton.addEventListener("click", () => galleryDialog.close());
-
-  document.addEventListener("keydown", event => {
-    if (event.key === "Escape" && galleryDialog.open) {
-      galleryDialog.close();
-    }
-  });
-
-  galleryDialog.addEventListener("click", event => {
-    if (event.target === galleryDialog) galleryDialog.close();
-  });
-
-  galleryDialog.addEventListener("close", () => {
-    if (galleryOpener instanceof HTMLElement) galleryOpener.focus();
-  });
-}
-
 const newsletterForm = document.querySelector(".newsletter-form");
 const newsletterStatus = document.querySelector(".newsletter-status");
 
